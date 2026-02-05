@@ -1,0 +1,35 @@
+{
+    "name": "dashdot-server",
+    "version": "1.0.0",
+    "description": "Production-ready messaging server with Socket.io, FCM, and Supabase",
+    "main": "src/index.js",
+    "type": "module",
+    "scripts": {
+        "start": "node src/index.js",
+        "dev": "nodemon src/index.js",
+        "test": "echo \"Error: no test specified\" && exit 1"
+    },
+    "keywords": [
+        "messaging",
+        "socket.io",
+        "fcm",
+        "supabase",
+        "real-time"
+    ],
+    "author": "",
+    "license": "MIT",
+    "dependencies": {
+        "@supabase/supabase-js": "^2.93.3",
+        "cors": "^2.8.5",
+        "dotenv": "^16.3.1",
+        "express": "^4.18.2",
+        "firebase-admin": "^11.11.1",
+        "helmet": "^7.1.0",
+        "morgan": "^1.10.0",
+        "socket.io": "^4.7.2",
+        "winston": "^3.11.0"
+    },
+    "devDependencies": {
+        "nodemon": "^3.0.3"
+    }
+}

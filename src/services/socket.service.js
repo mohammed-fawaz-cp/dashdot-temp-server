@@ -77,12 +77,11 @@ class SocketService {
 
           const { recipientId, message } = data;
 
-          // Send message through message service
+          // Send message through message service (FCM only)
           const result = await messageService.sendMessage(
             userId,
             recipientId,
-            message,
-            this
+            message
           );
 
           // Send server ACK back to sender

@@ -8,7 +8,7 @@ const logger = createLogger('FCMService');
 class FCMService {
   /**
    * Register or update FCM token for a user
-   * (Now handled directly via Supabase on client, so this is just a placeholder/backup)
+   * (Handled directly via Supabase from Flutter client)
    */
   async registerToken(userId, token, deviceId) {
     try {
@@ -56,26 +56,21 @@ class FCMService {
 
       logger.debug(`Found ${tokens.length} FCM token(s) for user ${userId} from database`);
 
-      // Prepare FCM message data (all values must be strings)
-      const data = {};
-      if (messageData) {
-        Object.keys(messageData).forEach(key => {
-          if (messageData[key] !== undefined && messageData[key] !== null) {
-            data[key] = String(messageData[key]);
-          }
-        });
-      }
-
-      // FCM Message structure: Data-only for background processing
-      let fcmMessage = {
-        data: data,
+      // FCM sends ONLY encrypted data
+      // messageData is already encrypted string from client
+      // Server cannot decrypt - just forwards as-is
+      
+      const fcmMessage = {
+        data: {
+          data: String(messageData)  // Encrypted blob
+        },
         android: {
           priority: 'high'
         },
         apns: {
           headers: {
             'apns-push-type': 'background',
-            'apns-priority': '5' // 5 for background, 10 for alert
+            'apns-priority': '5'
           },
           payload: {
             aps: {

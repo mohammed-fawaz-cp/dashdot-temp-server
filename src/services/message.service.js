@@ -9,53 +9,20 @@ const presenceStore = new Map(); // userId -> { isOnline, lastSeen, socketId }
 class MessageService {
   /**
    * Send a message through the server
-   * - If recipient is online: deliver via Socket.io
-   * - If recipient is offline: try to send via FCM
+   * - Always uses FCM (headless data-only notifications)
+   * - No online/offline checking needed
    */
-  async sendMessage(senderId, recipientId, messageData, socketService) {
+  async sendMessage(senderId, recipientId, encryptedMessage) {
     try {
-      logger.debug(`Processing message from ${senderId} to ${recipientId}`, {
-        messageId: messageData.id,
-        type: messageData.type
-      });
+      logger.debug(`Forwarding encrypted message from ${senderId} to ${recipientId}`);
 
-      // Check if recipient is online
-      const isOnline = await this.isUserOnline(recipientId);
+      // Forward encrypted blob to FCM (server cannot decrypt)
+      await fcmService.sendNotification(recipientId, encryptedMessage);
 
-      if (isOnline) {
-        // Recipient is online - send via Socket.io
-        logger.debug(`Recipient ${recipientId} is online, sending via Socket`);
-        
-        const delivered = socketService.sendToUser(recipientId, 'deliver-message', {
-          ...messageData,
-          senderId: senderId
-        });
-
-        if (delivered) {
-          logger.success(`Message delivered to online user ${recipientId}`);
-          return { success: true, method: 'socket', queued: false };
-        } else {
-          // Socket delivery failed, try FCM
-          logger.warn(`Socket delivery failed for ${recipientId}, attempting FCM`);
-          await fcmService.sendNotification(recipientId, {
-            ...messageData,
-            senderId: senderId
-          });
-          return { success: true, method: 'fcm', queued: false };
-        }
-      } else {
-        // Recipient is offline - send FCM
-        logger.debug(`Recipient ${recipientId} is offline, attempting FCM`);
-        
-        await fcmService.sendNotification(recipientId, {
-          ...messageData,
-          senderId: senderId
-        });
-
-        return { success: true, method: 'fcm', queued: false };
-      }
+      logger.success(`Encrypted message forwarded via FCM to ${recipientId}`);
+      return { success: true, method: 'fcm' };
     } catch (error) {
-      logger.error(`Failed to send message from ${senderId} to ${recipientId}:`, error);
+      logger.error(`Failed to forward message from ${senderId} to ${recipientId}:`, error);
       return { success: false, error: error.message };
     }
   }

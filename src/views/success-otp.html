@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Verification Successful - DashDot</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            /* Light Mode Colors */
+            --light-primary: #E8D5B7;
+            --light-background: #F5EFE0;
+            --light-surface: #FFFFFF;
+            --light-text-primary: #5C4A3A;
+            --light-text-secondary: #8B7355;
+            --light-accent-gold: #B8860B;
+            --light-success: #7A9B76;
+            
+            /* Dark Mode Colors */
+            --dark-primary: #E8D5B7;
+            --dark-background: #2D2520;
+            --dark-background-secondary: #3A3028;
+            --dark-surface: #4A3F35;
+            --dark-text-primary: #F5EFE0;
+            --dark-text-secondary: #C4B5A0;
+            --dark-accent-gold: #B8860B;
+            --dark-success: #7A9B76;
+        }
+
+        /* Light Theme (Default) */
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background-color: var(--light-background);
+            color: var(--light-text-primary);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        /* Dark Theme */
+        @media (prefers-color-scheme: dark) {
+            body {
+                background-color: var(--dark-background);
+                color: var(--dark-text-primary);
+            }
+
+            .card {
+                background-color: var(--dark-surface) !important;
+                box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4) !important;
+            }
+
+            .success-icon {
+                background: linear-gradient(135deg, var(--dark-success), var(--dark-accent-gold)) !important;
+            }
+
+            .title {
+                color: var(--dark-text-primary) !important;
+            }
+
+            .message {
+                color: var(--dark-text-secondary) !important;
+            }
+
+            .footer {
+                color: var(--dark-text-secondary) !important;
+            }
+        }
+
+        .container {
+            max-width: 500px;
+            width: 100%;
+            animation: fadeIn 0.6s ease-out;
+        }
+
+        .card {
+            background-color: var(--light-surface);
+            border-radius: 16px;
+            padding: 48px 32px;
+            text-align: center;
+            box-shadow: 0 10px 40px rgba(92, 74, 58, 0.15);
+            transition: transform 0.3s ease;
+        }
+
+        .success-icon {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 32px;
+            background: linear-gradient(135deg, var(--light-success), var(--light-accent-gold));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: scaleIn 0.5s ease-out 0.2s both;
+        }
+
+        .checkmark {
+            width: 40px;
+            height: 40px;
+            stroke: white;
+            stroke-width: 3;
+            stroke-linecap: round;
+            fill: none;
+            animation: drawCheck 0.6s ease-out 0.4s both;
+        }
+
+        .title {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--light-text-primary);
+            margin-bottom: 16px;
+            animation: slideUp 0.5s ease-out 0.3s both;
+        }
+
+        .message {
+            font-size: 16px;
+            color: var(--light-text-secondary);
+            line-height: 1.6;
+            margin-bottom: 32px;
+            animation: slideUp 0.5s ease-out 0.4s both;
+        }
+
+        .footer {
+            font-size: 14px;
+            color: var(--light-text-secondary);
+            animation: fadeIn 0.5s ease-out 0.6s both;
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes scaleIn {
+            from {
+                transform: scale(0);
+                opacity: 0;
+            }
+            to {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        @keyframes slideUp {
+            from {
+                transform: translateY(20px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        @keyframes drawCheck {
+            0% {
+                stroke-dasharray: 0, 100;
+            }
+            100% {
+                stroke-dasharray: 100, 0;
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 480px) {
+            .card {
+                padding: 36px 24px;
+            }
+
+            .title {
+                font-size: 24px;
+            }
+
+            .message {
+                font-size: 15px;
+            }
+
+            .success-icon {
+                width: 70px;
+                height: 70px;
+            }
+
+            .checkmark {
+                width: 35px;
+                height: 35px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="card">
+            <div class="success-icon">
+                <svg class="checkmark" viewBox="0 0 52 52">
+                    <path d="M14 27l10 10 20-20"/>
+                </svg>
+            </div>
+            
+            <h1 class="title">Verification Successful!</h1>
+            
+            <p class="message">
+                Your OTP has been verified successfully. You can now close this page and return to the DashDot app.
+            </p>
+            
+            <p class="footer">
+                Thank you for using DashDot
+            </p>
+        </div>
+    </div>
+</body>
+</html>

@@ -62,15 +62,17 @@ class FCMService {
       
       const fcmMessage = {
         data: {
-          data: String(messageData)  // Encrypted blob
+          data: JSON.stringify(messageData)  // Correctly stringify JSON object
         },
         android: {
-          priority: 'high'
+          priority: 'high',
+          ttl: 0  // Deliver immediately
         },
         apns: {
           headers: {
             'apns-push-type': 'background',
-            'apns-priority': '5'
+            'apns-priority': '5',
+            'apns-topic': config.firebase.bundleId // Ensure this is set
           },
           payload: {
             aps: {
